@@ -95,6 +95,17 @@ Identitas lengkap (nama, NIM, akun GitHub) dicantumkan di [`identitas.md`](ident
 - **Live Dashboard (HuggingFace Spaces):** `https://huggingface.co/spaces/[username_hf]/[nama_app]`
 - **Video Demo (3–5 Menit):** `https://youtu.be/[video_id]` atau Google Drive Link
 
+### Staging Phase 3 di Render
+
+Jika pembuatan Docker Space baru memerlukan paket berbayar, gunakan Render untuk staging:
+
+1. Push kode ke fork GitHub kelompok. Jangan push file `.parquet`; dataset diunduh dan diproses otomatis saat Docker image dibangun.
+2. Di Render, pilih **New → Blueprint**, hubungkan fork GitHub, lalu pilih file `render.yaml` pada root repositori. Pastikan layanan memakai **Free** sebelum membuatnya.
+3. Tunggu status deploy menjadi **Live**. Buka layanan di dashboard Render, lalu salin **URL publik yang ditampilkan pada halaman layanan**. Nama di `render.yaml` tidak menjamin URL persis `https://pantura-flood-staging.onrender.com`; jangan menebak alamatnya. Periksa filter, tombol reset, semua menu, chart, dan unduhan CSV.
+4. Ganti placeholder **Live Dashboard** di atas dengan URL staging yang benar dan catat hasil pengujian. Jika layanan sedang tidur, kunjungan pertama bisa memerlukan waktu untuk menyala kembali.
+
+Pembagian push Phase 3: **Rizqullah** mengerjakan dan push UI (`app.py`, `.streamlit/config.toml`) serta konfigurasi deployment (`Dockerfile`, `.dockerignore`, `render.yaml`). **Ayesha** menguji staging, memperbaiki masalah yang ditemukan dengan commit miliknya sendiri, lalu push dokumentasi hasil uji dan URL aktif di `README.md`. Keduanya memeriksa hasil akhir melalui URL staging.
+
 ---
 
 ## Prasyarat dan Menjalankan Dashboard Secara Lokal
