@@ -110,6 +110,12 @@ Docker Space baru memerlukan paket berbayar dan akun Render kelompok meminta ver
 
 ## Prasyarat dan Menjalankan Dashboard Secara Lokal
 
+Untuk menguji logika filter dan KPI DuckDB dengan dataset kecil tanpa mengunduh data produksi:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
 ### 1. Menjalankan Langsung dengan Python (Lokal)
 ```bash
 pip install -r requirements.txt
