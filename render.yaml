@@ -1,9 +1,0 @@
-services:
-  - type: web
-    name: pantura-flood-staging
-    runtime: docker
-    plan: free
-    healthCheckPath: /_stcore/health
-    envVars:
-      - key: PORT
-        value: "8501"

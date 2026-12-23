@@ -92,19 +92,19 @@ Identitas lengkap (nama, NIM, akun GitHub) dicantumkan di [`identitas.md`](ident
 
 ## Tautan Produk Data
 
-- **Live Dashboard (HuggingFace Spaces):** `https://huggingface.co/spaces/[username_hf]/[nama_app]`
+- **Live Dashboard (Streamlit Community Cloud):** `[isi URL setelah deploy berhasil]`
 - **Video Demo (3–5 Menit):** `https://youtu.be/[video_id]` atau Google Drive Link
 
-### Staging Phase 3 di Render
+### Staging Phase 3 di Streamlit Community Cloud
 
-Jika pembuatan Docker Space baru memerlukan paket berbayar, gunakan Render untuk staging:
+Docker Space baru memerlukan paket berbayar dan akun Render kelompok meminta verifikasi kartu. Untuk staging Phase 3, dashboard dijalankan di Streamlit Community Cloud. Platform ini berbeda dari Hugging Face Spaces yang tertulis pada spesifikasi awal; konfirmasi pengganti platform kepada dosen sebelum pengumpulan final.
 
-1. Push kode ke fork GitHub kelompok. Jangan push file `.parquet`; dataset diunduh dan diproses otomatis saat Docker image dibangun.
-2. Di Render, pilih **New → Blueprint**, hubungkan fork GitHub, lalu pilih file `render.yaml` pada root repositori. Pastikan layanan memakai **Free** sebelum membuatnya.
-3. Tunggu status deploy menjadi **Live**. Buka layanan di dashboard Render, lalu salin **URL publik yang ditampilkan pada halaman layanan**. Nama di `render.yaml` tidak menjamin URL persis `https://pantura-flood-staging.onrender.com`; jangan menebak alamatnya. Periksa filter, tombol reset, semua menu, chart, dan unduhan CSV.
-4. Ganti placeholder **Live Dashboard** di atas dengan URL staging yang benar dan catat hasil pengujian. Jika layanan sedang tidur, kunjungan pertama bisa memerlukan waktu untuk menyala kembali.
+1. Push `app.py`, `src/`, `data/download_data.py`, `requirements.txt`, dan `.streamlit/config.toml` ke fork GitHub kelompok. File Parquet tetap tidak di-push; aplikasi mengunduh dan menyiapkannya saat pertama kali dijalankan.
+2. Masuk ke [share.streamlit.io](https://share.streamlit.io) dengan GitHub. Pilih **Create app → Yup, I have an app**, lalu isi repo `dafanusa/tugas2-abd-2026`, branch `main`, dan main file `app.py`.
+3. Klik **Deploy**. Jika aplikasi gagal dimulai, buka **Manage app → Logs** untuk melihat penyebabnya. Setelah aplikasi berjalan, salin URL `*.streamlit.app` yang diberikan ke bagian **Live Dashboard** di atas.
+4. Uji menu Beranda, Tren Temporal, Hujan & Debit, Perbandingan Wilayah, dan Data Detail. Ubah filter tahun, bulan, kecamatan, dan pesisir; pastikan KPI serta chart berubah, tombol reset bekerja, dan CSV bisa diunduh.
 
-Pembagian push Phase 3: **Rizqullah** mengerjakan dan push UI (`app.py`, `.streamlit/config.toml`) serta konfigurasi deployment (`Dockerfile`, `.dockerignore`, `render.yaml`). **Ayesha** menguji staging, memperbaiki masalah yang ditemukan dengan commit miliknya sendiri, lalu push dokumentasi hasil uji dan URL aktif di `README.md`. Keduanya memeriksa hasil akhir melalui URL staging.
+**Pembagian kerja Phase 3:** **Ayesha** mengerjakan serta push UI Streamlit (`app.py`, `.streamlit/config.toml`) dan memperbaiki temuan visual/interaksi. **Rizqullah** menyiapkan serta memantau deploy Streamlit Community Cloud, menguji pemuatan dataset dan kueri, lalu push URL aktif serta catatan hasil uji di `README.md`. Keduanya membuka dan memeriksa URL staging sebelum dinyatakan selesai.
 
 ---
 
