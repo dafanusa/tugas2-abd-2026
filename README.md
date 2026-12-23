@@ -92,7 +92,7 @@ Identitas lengkap (nama, NIM, akun GitHub) dicantumkan di [`identitas.md`](ident
 
 ## Tautan Produk Data
 
-- **Live Dashboard (Streamlit Community Cloud):** `[isi URL setelah deploy berhasil]`
+- **Live Dashboard (Streamlit Community Cloud):** https://panturaflood.streamlit.app/
 - **Video Demo (3–5 Menit):** `https://youtu.be/[video_id]` atau Google Drive Link
 
 ### Staging Phase 3 di Streamlit Community Cloud
